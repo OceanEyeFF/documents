@@ -1,0 +1,84 @@
+# ==========================================
+# 路径过滤规则
+# ==========================================
+
+# 不上云目录（包含敏感财务文档）
+不上云/
+
+# 个人文档目录（个人简历、个人笔记等隐私内容）
+个人文档/
+
+# 个人笔记和记录
+*阿卡西记录*
+
+# ==========================================
+# 常见敏感文件类型
+# ==========================================
+
+# 个人简历
+*简历*.pdf
+*resume*.pdf
+*CV*.pdf
+
+# 财务文档
+*采购单*.docx
+*采购单*.pdf
+*发票*.pdf
+*报销*.pdf
+
+# 临时文件
+*.tmp
+*.temp
+~$*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# 编译产物和缓存
+# ==========================================
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# IDE 和编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# 环境变量文件
+.env
+.env.local
+.env.*.local
+
+#=========================================
+# Claude 文件
+#=========================================
+CLAUDE.md
+.spec-workflow/
