@@ -1,0 +1,19 @@
+2026-01-07 23:17:07,736 - HospitalSurvey - INFO - 日志已初始化,保存至: C:\Users\root\Documents\OceanEye\documents\gzhuishan\20260106 PPT制作和数据统计汇总\hospital_survey\logs\crawl_log_20260107_231707.txt
+2026-01-07 23:17:07,737 - HospitalSurvey - INFO - ============================================================
+2026-01-07 23:17:07,737 - HospitalSurvey - INFO - 阶段1: 采集二甲医院基准清单（无依赖版本）
+2026-01-07 23:17:07,737 - HospitalSurvey - INFO - ============================================================
+2026-01-07 23:17:07,737 - HospitalSurvey - INFO - 
+开始采集 广州 的医院数据...
+2026-01-07 23:17:08,019 - core.crawler_builtin - INFO - 成功获取: https://www.haodf.com/hospital/list-4401.html
+2026-01-07 23:17:08,020 - core.parser_builtin - INFO - 通过正则找到 0 个医院链接
+2026-01-07 23:17:08,020 - HospitalSurvey - INFO - ✅ 广州 找到 0 家二甲医院
+2026-01-07 23:17:08,020 - HospitalSurvey - INFO - 
+开始采集 深圳 的医院数据...
+2026-01-07 23:17:08,020 - core.crawler_builtin - INFO - 等待 34.9 秒后发起请求...
+2026-01-07 23:17:43,224 - core.crawler_builtin - INFO - 成功获取: https://www.haodf.com/hospital/list-4403.html
+2026-01-07 23:17:43,225 - core.parser_builtin - INFO - 通过正则找到 0 个医院链接
+2026-01-07 23:17:43,225 - HospitalSurvey - INFO - ✅ 深圳 找到 0 家二甲医院
+2026-01-07 23:17:43,225 - HospitalSurvey - INFO - 
+原始医院数量: 0
+2026-01-07 23:17:43,225 - HospitalSurvey - INFO - 去重后数量: 0
+2026-01-07 23:17:43,225 - HospitalSurvey - ERROR - ❌ 未采集到任何医院数据

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风湿免疫专病AI辅助诊断系统</title>
+    <script src="https://statics.moonshot.cn/kimi-ppt/html-gen/static/tailwindcss@4_0805.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.0/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .ppt-slide {
+                @apply relative w-[1280px] h-[720px] mx-auto p-[40px] box-border overflow-hidden mb-[40px];
+            }
+        }
+    </style>
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: #1F2937;
+        }
+        .font-heading {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 py-8">
+
+    <!-- 第1页: 封面 -->
+    <div class="ppt-slide !bg-[#2E5B8D]" type="cover">
+<img alt="封面背景" class="absolute inset-0 w-full h-full object-cover opacity-30" src="ai_medical_cover.png"/>
+<div class="absolute inset-0 bg-gradient-to-br from-[#2E5B8D]/95 via-[#2E5B8D]/90 to-[#4A90A4]/85"></div>
+<div class="relative h-full flex flex-col justify-between text-[#F4F7FA]">
+<div class="flex-1 flex flex-col justify-center">
+<div class="mb-6">
+<div class="inline-block px-6 py-3 bg-[#F4F7FA]/15 rounded-lg border border-[#F4F7FA]/30">
+<p class="text-xl tracking-wider">AI医疗创新试点项目</p>
+</div>
+</div>
+<h1 class="font-heading text-7xl leading-tight mb-6">
+                    风湿免疫专病AI辅助诊断系统
+                </h1>
+<div class="w-32 h-1.5 bg-[#F4F7FA] mb-8"></div>
+<h2 class="text-4xl font-medium mb-12">
+                    基层服务能力提升方案
+                </h2>
+<div class="grid grid-cols-3 gap-5 mt-16">
+<div class="bg-[#F4F7FA]/10 backdrop-blur-sm p-6 rounded-lg border border-[#F4F7FA]/20">
+<div class="text-base opacity-80 mb-2">技术创新</div>
+<div class="text-3xl font-bold">4B专病模型</div>
+</div>
+<div class="bg-[#F4F7FA]/10 backdrop-blur-sm p-6 rounded-lg border border-[#F4F7FA]/20">
+<div class="text-base opacity-80 mb-2">服务目标</div>
+<div class="text-3xl font-bold">基层能力提升</div>
+</div>
+<div class="bg-[#F4F7FA]/10 backdrop-blur-sm p-6 rounded-lg border border-[#F4F7FA]/20">
+<div class="text-base opacity-80 mb-2">数据安全</div>
+<div class="text-3xl font-bold">数据不出院</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-end text-lg opacity-80">
+<p>2024-2025年度中期总结</p>
+<p>汇报单位: [待填写]</p>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-5">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">问题与政策机遇</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">基层医疗能力不足与政策支持形成项目推进窗口期</p>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-5">
+<div class="flex flex-col gap-5">
+<div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-[#2E5B8D] flex flex-col flex-1">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><i class="fas fa-hospital text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">基层医疗现状</h3>
+</div>
+<div class="flex-1 flex flex-col justify-around space-y-3">
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2"><span class="text-lg font-medium text-[#1F2937]">二甲医院风湿免疫科开设率</span><span class="text-4xl font-bold text-[#2E5B8D]">&lt;15%</span></div>
+<p class="text-base text-[#7A9AB8]">数据来源: 基于全市7家医院调研数据</p>
+</div>
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg">
+<div class="flex justify-between items-center mb-2"><span class="text-lg font-medium text-[#1F2937]">患者外转率</span><span class="text-4xl font-bold text-[#2E5B8D]">&gt;70%</span></div>
+<p class="text-base text-[#7A9AB8]">数据来源: 试点医院2024年患者转诊记录分析</p>
+</div>
+<div class="bg-[#4A90A4]/10 p-4 rounded-lg border border-[#4A90A4]/30">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-user-md text-[#4A90A4] text-xl"></i><span class="text-lg font-medium text-[#1F2937]">专科医生培养难题</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">风湿免疫专科医生培养周期长达<span class="font-bold text-[#2E5B8D]">8-10年</span>，基层医院难以在短期内组建专业团队，导致服务能力严重不足。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-[#4A90A4] flex flex-col flex-1">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white shrink-0"><i class="fas fa-coins text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">财政压力分析</h3>
+</div>
+<div class="flex-1 flex flex-col justify-around">
+<div class="grid grid-cols-2 gap-3 mb-3">
+<div class="bg-[#4A90A4]/10 p-4 rounded-lg text-center border border-[#4A90A4]/30">
+<div class="text-base text-[#7A9AB8] mb-1">人才引进成本</div>
+<div class="text-3xl font-bold text-[#4A90A4]">200万</div>
+<div class="text-base text-[#7A9AB8]">/人/年</div>
+</div>
+<div class="bg-[#2E5B8D]/10 p-4 rounded-lg text-center border border-[#2E5B8D]/30">
+<div class="text-base text-[#7A9AB8] mb-1">AI方案成本</div>
+<div class="text-3xl font-bold text-[#2E5B8D]">10万</div>
+<div class="text-base text-[#7A9AB8]">/院</div>
+</div>
+</div>
+<div class="bg-gradient-to-r from-[#2E5B8D]/10 to-[#4A90A4]/10 p-4 rounded-lg border border-[#2E5B8D]/30 flex items-center justify-center gap-4">
+<div class="text-center">
+<div class="text-lg text-[#7A9AB8] mb-1">成本优势</div>
+<div class="text-5xl font-bold text-[#2E5B8D]">5%</div>
+</div>
+<div class="text-2xl text-[#7A9AB8]">AI方案成本仅为人才引进的5%,大幅降低基层医院财政负担</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">解决方案: 轻量化AI赋能</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">4B专病模型 + 边缘部署, 兼顾性能与成本的最优技术路径</p>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-5">
+<div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#2E5B8D]">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><i class="fas fa-cogs text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">技术路径对比</h3>
+</div>
+<div class="overflow-hidden rounded-lg border border-[#7A9AB8]/30">
+<table class="w-full text-base">
+<thead>
+<tr class="bg-[#2E5B8D] text-white">
+<th class="px-4 py-3 text-left font-semibold">方案</th>
+<th class="px-4 py-3 text-left font-semibold">通用大模型</th>
+<th class="px-4 py-3 text-left font-semibold bg-[#4A90A4]">轻量化专病模型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-[#7A9AB8]/20">
+<td class="px-4 py-3 font-medium text-[#1F2937]">参数量</td>
+<td class="px-4 py-3 text-[#7A9AB8]">70B+</td>
+<td class="px-4 py-3 font-bold text-[#4A90A4]">4B</td>
+</tr>
+<tr class="border-b border-[#7A9AB8]/20 bg-[#F4F7FA]/50">
+<td class="px-4 py-3 font-medium text-[#1F2937]">部署方式</td>
+<td class="px-4 py-3 text-[#7A9AB8]">云端部署</td>
+<td class="px-4 py-3 font-bold text-[#4A90A4]">边缘部署</td>
+</tr>
+<tr class="border-b border-[#7A9AB8]/20">
+<td class="px-4 py-3 font-medium text-[#1F2937]">数据安全</td>
+<td class="px-4 py-3 text-red-600"><i class="fas fa-times"></i> 数据上云</td>
+<td class="px-4 py-3 font-bold text-green-600"><i class="fas fa-check"></i> 数据不出院</td>
+</tr>
+<tr class="border-b border-[#7A9AB8]/20 bg-[#F4F7FA]/50">
+<td class="px-4 py-3 font-medium text-[#1F2937]">成本</td>
+<td class="px-4 py-3 text-[#7A9AB8]">高(持续付费)</td>
+<td class="px-4 py-3 font-bold text-[#4A90A4]">低(一次性投入)</td>
+</tr>
+<tr>
+<td class="px-4 py-3 font-medium text-[#1F2937]">适用性</td>
+<td class="px-4 py-3 text-red-600"><i class="fas fa-times"></i> 基层网络不稳定</td>
+<td class="px-4 py-3 font-bold text-green-600"><i class="fas fa-check"></i> 即插即用</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-3 bg-[#4A90A4]/10 p-3 rounded-lg border border-[#4A90A4]/30">
+<p class="text-base text-[#1F2937] leading-relaxed"><i class="fas fa-lightbulb text-[#4A90A4] mr-2"></i><strong>技术选型理由:</strong> 我们评估后发现,70B通用模型在基层部署成本过高、数据安全难保障,而4B专病模型在风湿免疫领域的准确率已达85%,更适合基层推广</p>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#4A90A4]">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white shrink-0"><i class="fas fa-award text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">对标案例</h3>
+</div>
+<div class="space-y-3">
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border-l-4 border-[#2E5B8D]">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-[#2E5B8D] flex items-center justify-center text-white text-base font-bold shrink-0 mt-1">1</div>
+<div>
+<h4 class="text-lg font-semibold text-[#2E5B8D] mb-1">腾讯青光眼AI筛查系统</h4>
+<p class="text-base text-[#1F2937] leading-relaxed">通过<strong>影像云+AI技术</strong>实现基层医院专病筛查,入选<strong class="text-[#4A90A4]">2024年国家"数据要素×"大赛优秀案例</strong>,证明基层AI应用模式可行</p>
+</div>
+</div>
+</div>
+<div class="bg-[#4A90A4]/5 p-4 rounded-lg border-l-4 border-[#4A90A4]">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-[#4A90A4] flex items-center justify-center text-white text-base font-bold shrink-0 mt-1">2</div>
+<div>
+<h4 class="text-lg font-semibold text-[#4A90A4] mb-1">温州市MaaS平台</h4>
+<p class="text-base text-[#1F2937] leading-relaxed">通过<strong>模型即服务(MaaS)</strong>模式降低基层AI部署门槛,实现区域医疗AI资源共享,入选<strong class="text-[#4A90A4]">国家优秀案例</strong></p>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-r from-[#2E5B8D]/10 to-[#4A90A4]/10 p-4 rounded-lg border border-[#2E5B8D]/30">
+<p class="text-base text-[#1F2937] leading-relaxed"><i class="fas fa-check-circle text-[#4A90A4] mr-2"></i><strong>我们的方案:</strong> 借鉴成功经验,结合本地实际,<strong class="text-[#2E5B8D]">更适合基层推广</strong></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">前期准备工作总结</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">分阶段推进数据治理与标准制定,为试点推广奠定坚实基础</p>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<div class="flex gap-5 flex-1">
+<div class="flex-1 bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#2E5B8D] flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><span class="text-2xl font-bold">01</span></div>
+<div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">第一阶段</h3>
+<p class="text-base text-[#7A9AB8]">数据摸底与标准制定</p>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-4">
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border border-[#2E5B8D]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">数据资产盘点</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">完成全市<strong class="text-[#2E5B8D]">7家医院</strong>数据资产全面盘点,摸清数据底数</p>
+</div>
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border border-[#2E5B8D]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">标准规范制定</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">制定《风湿免疫病历标准化规范》并<strong class="text-[#2E5B8D]">通过专家评审</strong></p>
+</div>
+<div class="bg-[#4A90A4]/5 p-4 rounded-lg border border-[#4A90A4]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#4A90A4] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">问题识别</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">识别数据质量关键问题:标注率35%、格式不统一</p>
+</div>
+<div class="bg-[#4A90A4]/5 p-4 rounded-lg border border-[#4A90A4]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#4A90A4] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">组织保障</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">建立数据治理工作组,明确职责分工与协作机制</p>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#4A90A4] flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white shrink-0"><span class="text-2xl font-bold">02</span></div>
+<div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">第二阶段</h3>
+<p class="text-base text-[#7A9AB8]">数据清洗与治理</p>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-4">
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border border-[#2E5B8D]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">平台建设</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">建设市级数据治理平台并获得<strong class="text-[#2E5B8D]">等保三级认证</strong></p>
+</div>
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border border-[#2E5B8D]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">数据治理</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">完成<strong class="text-[#2E5B8D]">500例</strong>标准化病例治理,质量验证准确率<strong class="text-[#2E5B8D]">82%</strong></p>
+</div>
+<div class="bg-[#4A90A4]/5 p-4 rounded-lg border border-[#4A90A4]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#4A90A4] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">技术验证</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">建立联邦学习机制并完成技术验证,确保数据安全</p>
+</div>
+<div class="bg-[#4A90A4]/5 p-4 rounded-lg border border-[#4A90A4]/30 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-check-circle text-[#4A90A4] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">合作机制</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">与7家试点医院签订合作协议,明确配合机制</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-r from-[#2E5B8D] to-[#4A90A4] rounded-xl shadow-lg p-5 text-white">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center shrink-0"><i class="fas fa-flag-checkered text-3xl"></i></div>
+<div class="flex-1">
+<h3 class="font-heading text-2xl mb-3">当前节点: 具备大规模试点推广基础</h3>
+<div class="grid grid-cols-4 gap-3">
+<div class="bg-white/15 backdrop-blur-sm p-3 rounded-lg text-center">
+<div class="text-base opacity-80 mb-1">数据治理</div>
+<div class="text-xl font-bold">已达训练条件</div>
+</div>
+<div class="bg-white/15 backdrop-blur-sm p-3 rounded-lg text-center">
+<div class="text-base opacity-80 mb-1">技术方案</div>
+<div class="text-xl font-bold">通过安全评估</div>
+</div>
+<div class="bg-white/15 backdrop-blur-sm p-3 rounded-lg text-center">
+<div class="text-base opacity-80 mb-1">合作机制</div>
+<div class="text-xl font-bold">建立完善</div>
+</div>
+<div class="bg-white/15 backdrop-blur-sm p-3 rounded-lg text-center">
+<div class="text-base opacity-80 mb-1">试点基础</div>
+<div class="text-xl font-bold">已全面具备</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">数据治理与安全保障</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">数据质量持续提升,全链路安全防护体系已建立</p>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-5">
+<div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#2E5B8D] flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><i class="fas fa-chart-line text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">数据治理进展</h3>
+</div>
+<div class="flex-1 flex flex-col justify-between gap-4">
+<div class="bg-gradient-to-r from-[#2E5B8D]/10 to-[#4A90A4]/10 p-4 rounded-lg border border-[#2E5B8D]/30">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2"><i class="fas fa-tags text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">标注率提升</span></div>
+<div class="flex items-center gap-3"><span class="text-3xl font-bold text-[#2E5B8D]">35%</span><i class="fas fa-arrow-right text-[#4A90A4] text-xl"></i><span class="text-3xl font-bold text-[#4A90A4]">68%</span></div>
+</div>
+<div class="w-full bg-[#7A9AB8]/20 rounded-full h-3 mb-2"><div class="bg-gradient-to-r from-[#2E5B8D] to-[#4A90A4] h-3 rounded-full" style="width: 68%"></div></div>
+<p class="text-base text-[#7A9AB8]">目标: 80% <span class="text-sm ml-2">(持续提升中)</span></p>
+</div>
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border border-[#2E5B8D]/30">
+<div class="flex items-center justify-between mb-3"><span class="text-lg font-semibold text-[#1F2937]">格式统一</span><span class="text-base text-[#7A9AB8]">7种 → 2种标准格式</span></div>
+<div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-600 text-lg"></i><p class="text-base text-[#1F2937]">已制定《风湿免疫病历标准化规范》,通过专家评审</p></div>
+</div>
+<div class="bg-[#4A90A4]/10 p-4 rounded-lg border border-[#4A90A4]/30">
+<div class="flex items-center justify-between mb-3"><span class="text-lg font-semibold text-[#1F2937]">质量验证</span><span class="text-4xl font-bold text-[#4A90A4]">82%</span></div>
+<p class="text-base text-[#1F2937]"><strong>500例</strong>标准化病例准确率达82%,已达到模型训练质量要求</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#4A90A4]">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white shrink-0"><i class="fas fa-shield-alt text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">安全保障方案</h3>
+</div>
+<div class="space-y-3">
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border-l-4 border-[#2E5B8D]">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-server text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">平台建设</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">建设<strong class="text-[#2E5B8D]">市级风湿免疫数据治理平台</strong>,获得<strong class="text-[#4A90A4]">等保三级认证</strong>,满足医疗数据安全存储要求</p>
+</div>
+<div class="bg-[#4A90A4]/5 p-4 rounded-lg border-l-4 border-[#4A90A4]">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-network-wired text-[#4A90A4] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">技术机制</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">采用<strong class="text-[#4A90A4]">联邦学习模式</strong>,数据不出院,模型共享,在保障数据隐私的前提下实现协同训练</p>
+</div>
+<div class="bg-[#2E5B8D]/5 p-4 rounded-lg border-l-4 border-[#2E5B8D]">
+<div class="flex items-center gap-3 mb-2"><i class="fas fa-clipboard-check text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">审计机制</span></div>
+<p class="text-base text-[#1F2937] leading-relaxed">全链路数据审计,实时日志记录,异常告警,<strong class="text-[#2E5B8D]">24小时</strong>泄露应急响应预案</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">试点方案</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">科学规划试点范围、周期与预算,确保项目落地见效</p>
+</div>
+<div class="flex-1 grid grid-cols-3 gap-5">
+<div class="flex flex-col gap-4">
+<div class="bg-white rounded-xl shadow-lg p-4 border-l-4 border-[#2E5B8D]">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><i class="fas fa-map-marked-alt text-xl"></i></div>
+<h3 class="font-heading text-xl text-[#2E5B8D]">试点范围</h3>
+</div>
+<div class="space-y-2">
+<div class="bg-[#2E5B8D]/5 p-3 rounded-lg">
+<div class="text-base text-[#7A9AB8] mb-1">地域范围</div>
+<div class="text-2xl font-bold text-[#2E5B8D]">1个地市</div>
+</div>
+<div class="bg-[#4A90A4]/5 p-3 rounded-lg">
+<div class="text-base text-[#7A9AB8] mb-1">试点医院</div>
+<div class="text-2xl font-bold text-[#4A90A4]">5家二甲 + 2家三甲</div>
+</div>
+<div class="bg-gradient-to-r from-[#2E5B8D]/10 to-[#4A90A4]/10 p-3 rounded-lg border border-[#2E5B8D]/30">
+<div class="text-base text-[#7A9AB8] mb-1">预计服务患者</div>
+<div class="text-3xl font-bold text-[#2E5B8D]">5000 <span class="text-lg">人次/年</span></div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-lg p-4 border-l-4 border-[#4A90A4]">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white shrink-0"><i class="fas fa-calendar-alt text-xl"></i></div>
+<h3 class="font-heading text-xl text-[#2E5B8D]">试点周期</h3>
+</div>
+<div class="space-y-2">
+<div class="bg-[#2E5B8D]/5 p-3 rounded-lg border-l-4 border-[#2E5B8D]">
+<div class="flex justify-between items-center mb-1"><span class="text-lg font-semibold text-[#1F2937]">总周期</span><span class="text-3xl font-bold text-[#2E5B8D]">9个月</span></div>
+</div>
+<div class="bg-[#4A90A4]/5 p-3 rounded-lg">
+<div class="text-base text-[#7A9AB8] mb-1">部署阶段</div>
+<div class="text-xl font-bold text-[#1F2937]">6个月 <span class="text-base font-normal text-[#7A9AB8]">(设备、培训、调试)</span></div>
+</div>
+<div class="bg-[#4A90A4]/5 p-3 rounded-lg">
+<div class="text-base text-[#7A9AB8] mb-1">评估阶段</div>
+<div class="text-xl font-bold text-[#1F2937]">3个月 <span class="text-base font-normal text-[#7A9AB8]">(验证、收集、优化)</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-2 bg-white rounded-xl shadow-lg p-4 border-l-4 border-[#2E5B8D] flex flex-col">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><i class="fas fa-hand-holding-usd text-xl"></i></div>
+<h3 class="font-heading text-xl text-[#2E5B8D]">预算构成(总计500万元)</h3>
+</div>
+<div class="flex-1 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between bg-[#2E5B8D]/5 p-3 rounded-lg border border-[#2E5B8D]/30">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white text-xl font-bold shrink-0">40%</div><div><div class="text-lg font-semibold text-[#1F2937]">数据治理平台运维</div><div class="text-base text-[#7A9AB8]">数据清洗、标准化、质量管控</div></div></div><div class="text-3xl font-bold text-[#2E5B8D]">200万</div>
+</div>
+<div class="flex items-center justify-between bg-[#4A90A4]/5 p-3 rounded-lg border border-[#4A90A4]/30">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white text-xl font-bold shrink-0">30%</div><div><div class="text-lg font-semibold text-[#1F2937]">模型训练与优化</div><div class="text-base text-[#7A9AB8]">4B专病模型训练、参数调优</div></div></div><div class="text-3xl font-bold text-[#4A90A4]">150万</div>
+</div>
+<div class="flex items-center justify-between bg-[#2E5B8D]/5 p-3 rounded-lg border border-[#2E5B8D]/30">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white text-xl font-bold shrink-0">20%</div><div><div class="text-lg font-semibold text-[#1F2937]">设备部署与实施</div><div class="text-base text-[#7A9AB8]">边缘计算设备、系统对接</div></div></div><div class="text-3xl font-bold text-[#2E5B8D]">100万</div>
+</div>
+<div class="flex items-center justify-between bg-[#4A90A4]/5 p-3 rounded-lg border border-[#4A90A4]/30">
+<div class="flex items-center gap-3"><div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white text-xl font-bold shrink-0">10%</div><div><div class="text-lg font-semibold text-[#1F2937]">效果评估与验证</div><div class="text-base text-[#7A9AB8]">临床试验、效果评估、总结优化</div></div></div><div class="text-3xl font-bold text-[#4A90A4]">50万</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-3">
+<div class="bg-gradient-to-br from-[#2E5B8D] to-[#4A90A4] rounded-lg p-3 text-white text-center">
+<div class="text-base opacity-80 mb-1">市级财政</div><div class="text-2xl font-bold">300万元</div>
+</div>
+<div class="bg-gradient-to-br from-[#4A90A4] to-[#7A9AB8] rounded-lg p-3 text-white text-center">
+<div class="text-base opacity-80 mb-1">省级专项</div><div class="text-2xl font-bold">200万元</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">预期成效与验证数据</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">小规模验证数据支撑大规模推广预期,财政ROI清晰可见</p>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-5">
+<div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#2E5B8D] flex flex-col">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#2E5B8D] flex items-center justify-center text-white shrink-0"><i class="fas fa-flask text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">小规模验证数据</h3>
+</div>
+<p class="text-base text-[#7A9AB8] mb-3">试点医院2024年试运行(样本量500例)</p>
+<div class="overflow-hidden rounded-lg border border-[#7A9AB8]/30 mb-3">
+<table class="w-full text-base">
+<thead><tr class="bg-[#2E5B8D] text-white"><th class="px-3 py-2 text-left font-semibold">指标</th><th class="px-3 py-2 text-center font-semibold">基层医生</th><th class="px-3 py-2 text-center font-semibold bg-[#4A90A4]">AI辅助</th><th class="px-3 py-2 text-center font-semibold">提升</th></tr></thead>
+<tbody>
+<tr class="border-b border-[#7A9AB8]/20"><td class="px-3 py-2 font-medium text-[#1F2937]">诊断准确率</td><td class="px-3 py-2 text-center text-[#7A9AB8] text-xl font-bold">58%</td><td class="px-3 py-2 text-center text-[#4A90A4] text-xl font-bold bg-[#4A90A4]/5">82%</td><td class="px-3 py-2 text-center text-green-600 text-lg font-bold">+41%</td></tr>
+<tr class="border-b border-[#7A9AB8]/20 bg-[#F4F7FA]/50"><td class="px-3 py-2 font-medium text-[#1F2937]">诊断时间</td><td class="px-3 py-2 text-center text-[#7A9AB8] text-xl font-bold">8天</td><td class="px-3 py-2 text-center text-[#4A90A4] text-xl font-bold bg-[#4A90A4]/5">2天</td><td class="px-3 py-2 text-center text-green-600 text-lg font-bold">-75%</td></tr>
+<tr><td class="px-3 py-2 font-medium text-[#1F2937]">患者满意度</td><td class="px-3 py-2 text-center text-[#7A9AB8] text-xl font-bold">65%</td><td class="px-3 py-2 text-center text-[#4A90A4] text-xl font-bold bg-[#4A90A4]/5">88%</td><td class="px-3 py-2 text-center text-green-600 text-lg font-bold">+35%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="bg-gradient-to-r from-[#2E5B8D]/10 to-[#4A90A4]/10 p-3 rounded-lg border border-[#2E5B8D]/30 mt-auto">
+<p class="text-base text-[#1F2937] leading-relaxed"><i class="fas fa-check-circle text-[#4A90A4] mr-2"></i><strong>验证结论:</strong> 小规模试运行证明,AI辅助诊断在准确率、效率、患者体验方面均显著提升,为大规模推广提供了可靠的数据支撑</p>
+</div>
+</div>
+<div class="flex flex-col gap-5">
+<div class="bg-white rounded-xl shadow-lg p-5 border-l-4 border-[#4A90A4] flex-1">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-lg bg-[#4A90A4] flex items-center justify-center text-white shrink-0"><i class="fas fa-chart-pie text-2xl"></i></div>
+<h3 class="font-heading text-2xl text-[#2E5B8D]">全市推广预期成效</h3>
+</div>
+<div class="space-y-3">
+<div class="bg-[#2E5B8D]/5 p-3 rounded-lg border border-[#2E5B8D]/30">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-stethoscope text-[#2E5B8D] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">诊断能力提升</span></div>
+<div class="flex items-center justify-between"><div class="text-base text-[#7A9AB8]">准确率: <span class="text-xl font-bold text-[#2E5B8D]">60%</span></div><i class="fas fa-arrow-right text-[#4A90A4] text-xl"></i><div class="text-base text-[#7A9AB8]">→ <span class="text-xl font-bold text-[#4A90A4]">85%</span></div></div>
+</div>
+<div class="bg-[#4A90A4]/5 p-3 rounded-lg border border-[#4A90A4]/30">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-tachometer-alt text-[#4A90A4] text-xl"></i><span class="text-lg font-semibold text-[#1F2937]">服务效率提升</span></div>
+<div class="flex items-center justify-between"><div class="text-base text-[#7A9AB8]">等待: <span class="text-xl font-bold text-[#2E5B8D]">7天</span></div><i class="fas fa-arrow-right text-[#4A90A4] text-xl"></i><div class="text-base text-[#7A9AB8]">→ <span class="text-xl font-bold text-[#4A90A4]">当天</span></div></div>
+</div>
+<div class="bg-gradient-to-r from-[#2E5B8D] to-[#4A90A4] rounded-lg p-3 text-white">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-coins text-2xl"></i><span class="text-lg font-semibold">财政效益分析</span></div>
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-white/20 backdrop-blur-sm p-2 rounded text-center"><div class="text-sm opacity-80">单院节约</div><div class="text-xl font-bold">70万/年</div></div>
+<div class="bg-white/20 backdrop-blur-sm p-2 rounded text-center"><div class="text-sm opacity-80">全市节约</div><div class="text-xl font-bold">490万/年</div></div>
+<div class="bg-white/20 backdrop-blur-sm p-2 rounded text-center"><div class="text-sm opacity-80">全省推广</div><div class="text-xl font-bold">2亿/年</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#F4F7FA]" type="content">
+<div class="h-full flex flex-col">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#2E5B8D] rounded-full"></div>
+<h2 class="font-heading text-5xl text-[#2E5B8D]">风险防控</h2>
+</div>
+<p class="text-lg text-[#7A9AB8] ml-5">全面识别潜在风险,制定针对性应对措施,确保项目安全可控</p>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white rounded-xl shadow-lg p-4 border-l-4 border-red-500">
+<div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-red-500 flex items-center justify-center text-white shrink-0"><i class="fas fa-exclamation-triangle text-xl"></i></div><h3 class="font-heading text-xl text-[#2E5B8D]">医疗风险</h3></div>
+<div class="bg-red-50 p-3 rounded-lg mb-2"><p class="text-base text-[#1F2937]"><strong>风险点:</strong> AI误诊导致医疗事故</p></div>
+<div class="space-y-2">
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-red-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed">AI仅作为<strong>辅助工具</strong>,不替代医生决策</p></div>
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-red-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed">所有诊断报告需<strong>医生审核签字</strong></p></div>
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-red-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed">责任主体明确:<strong>医生承担最终责任</strong></p></div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-lg p-4 border-l-4 border-orange-500">
+<div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center text-white shrink-0"><i class="fas fa-database text-xl"></i></div><h3 class="font-heading text-xl text-[#2E5B8D]">数据风险</h3></div>
+<div class="bg-orange-50 p-3 rounded-lg mb-2"><p class="text-base text-[#1F2937]"><strong>风险点:</strong> 患者隐私数据泄露</p></div>
+<div class="space-y-2">
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-orange-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed"><strong>全链路数据加密</strong>传输,防止中间人攻击</p></div>
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-orange-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed"><strong>等保三级平台</strong>存储,满足医疗数据安全要求</p></div>
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-orange-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed">数据泄露<strong>应急预案(24小时响应)</strong></p></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white rounded-xl shadow-lg p-4 border-l-4 border-yellow-500">
+<div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-yellow-500 flex items-center justify-center text-white shrink-0"><i class="fas fa-comments text-xl"></i></div><h3 class="font-heading text-xl text-[#2E5B8D]">舆情风险</h3></div>
+<div class="bg-yellow-50 p-3 rounded-lg mb-2"><p class="text-base text-[#1F2937]"><strong>风险点:</strong> "AI替代医生"引发社会担忧</p></div>
+<div class="space-y-2">
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-yellow-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed">宣传口径统一为<strong>"AI赋能医生"</strong></p></div>
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-yellow-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed">强调<strong>"人机协同"</strong>而非"机器替代"</p></div>
+<div class="flex items-start gap-2"><i class="fas fa-shield-alt text-yellow-500 mt-1 shrink-0"></i><p class="text-base text-[#1F2937] leading-relaxed"><strong>典型案例正面宣传</strong>,展示AI辅助成效</p></div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-lg p-4 border-l-4 border-green-600">
+<div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-green-600 flex items-center justify-center text-white shrink-0"><i class="fas fa-tasks text-xl"></i></div><h3 class="font-heading text-xl text-[#2E5B8D]">项目执行风险</h3></div>
+<div class="overflow-hidden rounded-lg border border-[#7A9AB8]/30">
+<table class="w-full text-base">
+<thead><tr class="bg-[#2E5B8D] text-white"><th class="px-3 py-2 text-left font-semibold">风险点</th><th class="px-3 py-2 text-left font-semibold">应对措施</th><th class="px-3 py-2 text-center font-semibold w-20">责任</th></tr></thead>
+<tbody>
+<tr class="border-b border-[#7A9AB8]/20"><td class="px-3 py-1 text-sm text-[#1F2937]">医院配合度不足</td><td class="px-3 py-1 text-sm text-[#1F2937]">已签合作协议,明确考核</td><td class="px-3 py-1 text-center text-sm text-[#2E5B8D] font-semibold">卫健委</td></tr>
+<tr class="border-b border-[#7A9AB8]/20 bg-[#F4F7FA]/50"><td class="px-3 py-1 text-sm text-[#1F2937]">数据审批流程长</td><td class="px-3 py-1 text-sm text-[#1F2937]">完成脱敏方案评审</td><td class="px-3 py-1 text-center text-sm text-[#4A90A4] font-semibold">数据局</td></tr>
+<tr class="border-b border-[#7A9AB8]/20"><td class="px-3 py-1 text-sm text-[#1F2937]">技术团队流失</td><td class="px-3 py-1 text-sm text-[#1F2937]">核心团队签3年协议</td><td class="px-3 py-1 text-center text-sm text-[#2E5B8D] font-semibold">项目方</td></tr>
+<tr><td class="px-3 py-1 text-sm text-[#1F2937]">预算执行滞后</td><td class="px-3 py-1 text-sm text-[#1F2937]">按季度拨付,评估后再拨</td><td class="px-3 py-1 text-center text-sm text-[#4A90A4] font-semibold">财政局</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="ppt-slide !bg-[#2E5B8D]" type="final">
+<div class="absolute inset-0 bg-gradient-to-br from-[#2E5B8D] via-[#4A90A4] to-[#7A9AB8]"></div>
+<div class="relative h-full flex flex-col text-[#F4F7FA]">
+<div class="mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-1.5 h-10 bg-[#F4F7FA] rounded-full"></div>
+<h2 class="font-heading text-5xl">资源需求与政绩产出</h2>
+</div>
+<p class="text-lg opacity-80 ml-5">明确资源需求,展示政绩回报,形成项目推进闭环</p>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-5">
+<div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
+<div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-[#F4F7FA] flex items-center justify-center text-[#2E5B8D] shrink-0"><i class="fas fa-hands-helping text-xl"></i></div><h3 class="font-heading text-xl">资源需求</h3></div>
+<div class="mb-3">
+<div class="flex items-center gap-2 mb-2"><div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-bold shrink-0">必</div><h4 class="text-lg font-semibold">必需资源(无法推进)</h4></div>
+<div class="space-y-2">
+<div class="bg-white/10 backdrop-blur-sm p-3 rounded-lg border border-white/20"><div class="text-base font-semibold mb-1">1. 三甲医院脱敏数据开放</div><p class="text-sm opacity-90 leading-relaxed"><strong>需求:</strong> 3家医院提供5000例病历用于模型训练 <strong>协调:</strong> 数据局审批、卫健委协调</p></div>
+<div class="bg-white/10 backdrop-blur-sm p-3 rounded-lg border border-white/20"><div class="text-base font-semibold mb-1">2. 试点医院配合</div><p class="text-sm opacity-90 leading-relaxed"><strong>需求:</strong> 7家试点医院配合部署与培训 <strong>协调:</strong> 卫健委发文</p></div>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-2"><div class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white text-sm font-bold shrink-0">期</div><h4 class="text-lg font-semibold">期望资源(提升效果)</h4></div>
+<div class="space-y-2">
+<div class="bg-white/10 backdrop-blur-sm p-3 rounded-lg border border-white/20"><div class="text-base font-semibold mb-1">3. 省级专项资金支持</div><p class="text-sm opacity-90 leading-relaxed"><strong>需求:</strong> 200万元省级配套资金 <strong>用途:</strong> 模型训练、效果评估</p></div>
+<div class="bg-white/10 backdrop-blur-sm p-3 rounded-lg border border-white/20"><div class="text-base font-semibold mb-1">4. 纳入省级试点名单</div><p class="text-sm opacity-90 leading-relaxed"><strong>价值:</strong> 获得政策支持与示范效应 <strong>协调:</strong> 省卫健委</p></div>
+</div>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
+<div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded-lg bg-[#F4F7FA] flex items-center justify-center text-[#2E5B8D] shrink-0"><i class="fas fa-trophy text-xl"></i></div><h3 class="font-heading text-xl">预期政绩产出</h3></div>
+<div class="space-y-2">
+<div class="bg-gradient-to-r from-red-500/20 to-orange-500/20 p-3 rounded-lg border border-white/20">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-clock text-red-300 text-lg"></i><h4 class="text-lg font-semibold">短期(6个月内)</h4></div>
+<div class="space-y-1"><div class="flex items-start gap-2"><i class="fas fa-check-circle text-green-300 mt-1 shrink-0"></i><p class="text-sm leading-relaxed"><strong>创新案例:</strong> 形成《XX市基层医疗AI赋能模式》案例,可上报国家卫健委</p></div><div class="flex items-start gap-2"><i class="fas fa-check-circle text-green-300 mt-1 shrink-0"></i><p class="text-sm leading-relaxed"><strong>媒体宣传:</strong> 产出1篇省级媒体报道素材</p></div></div>
+</div>
+<div class="bg-gradient-to-r from-yellow-500/20 to-green-500/20 p-3 rounded-lg border border-white/20">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-calendar-check text-yellow-300 text-lg"></i><h4 class="text-lg font-semibold">中期(1年内)</h4></div>
+<div class="space-y-1"><div class="flex items-start gap-2"><i class="fas fa-check-circle text-green-300 mt-1 shrink-0"></i><p class="text-sm leading-relaxed"><strong>财政效益:</strong> 节约支出490万元/年(可写入政府工作报告)</p></div><div class="flex items-start gap-2"><i class="fas fa-check-circle text-green-300 mt-1 shrink-0"></i><p class="text-sm leading-relaxed"><strong>标准制定:</strong> 形成省级地方标准草案,可申报创新奖项</p></div></div>
+</div>
+<div class="bg-gradient-to-r from-green-500/20 to-blue-500/20 p-3 rounded-lg border border-white/20">
+<div class="flex items-center gap-2 mb-2"><i class="fas fa-rocket text-green-300 text-lg"></i><h4 class="text-lg font-semibold">长期(全省推广)</h4></div>
+<div class="space-y-1"><div class="flex items-start gap-2"><i class="fas fa-check-circle text-green-300 mt-1 shrink-0"></i><p class="text-sm leading-relaxed"><strong>样板工程:</strong> 打造"XX省数字医疗样板工程"</p></div><div class="flex items-start gap-2"><i class="fas fa-check-circle text-green-300 mt-1 shrink-0"></i><p class="text-sm leading-relaxed"><strong>考核支撑:</strong> 支撑省级"健康中国"考核指标</p></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 bg-white/15 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-center">
+<p class="text-xl font-semibold">让AI赋能基层医疗,用科技助力健康中国</p>
+</div>
+</div>
+</div>

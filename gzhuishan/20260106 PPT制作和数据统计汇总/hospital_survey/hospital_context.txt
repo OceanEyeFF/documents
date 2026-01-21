@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=gb2312" http-equiv="Content-Type" />
+<title>㶫ʡȫҽԺ_ô</title>
+<meta name="keywords" content="㶫ʡȫҽԺ㶫ʡȫҽԺҽԺ㶫ʡȫҽԺ" />
+<meta name="description" content="㶫ʡȫҽԺȫۺʵ㶫ʡȫҽԺ148ҽԺȫ㶫ʡҽԺصҽԺѯʱ䡢ѯרҡԤԼרҵ㶫ʡеĺҽԺͺô" />
+<meta name="mobile-agent" content="format=html5;url=https://m.haodf.com/hospital/list-4401.html">
+<link rel="alternate" media="only screen and (max-width: 640px)" href="https://m.haodf.com/hospital/list-4401.html">
+<link href="//i2.hdfimg.com/css/css.css?1303386395" rel="stylesheet" type="text/css" />
+<link href="//i2.hdfimg.com/css/hospital_index2.css?2011" rel="stylesheet" type="text/css" />
+<link href="//i2.hdfimg.com/nav/nav.css?1303460346" rel="stylesheet" type="text/css" /><link type="text/css" rel="stylesheet" href="//i2.hdfimg.com/passport/css/top_change.803aeaa1.css" /> 
+<script src="//i2.hdfimg.com/js/seagullbegin.js"></script>
+<script type="text/javascript" src="//i2.hdfimg.com/js/jquery-1.4.2.min.js"></script>
+<script type="text/javascript">var _czc = _czc || [];_czc.push(["_setAccount",  "1256706712"]);</script>
+</head>
+<body id='blue'>
+<!--
+!!! ʹ !!!
+1. õҳҪ$navigationSelectedԣ$urlDataListеvalԽжӦҳԲŻѡУ򲻻ѡ
+2. ΪͷǶʽҪҳ body margin-top
+-->
+
+<style>
+    .h-header{
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 99999;
+        width: 100%;
+        min-height: 60px;
+        font-family: Arial,Helvetica,sans-serif;
+        font-size: 15px;
+    }
+    .login-bar{
+        height: 58px;
+        background: #FFFFFF;
+        box-shadow: 0 2px 3px 0 rgba(0,0,0,0.04), 0 0 1px 0 rgba(0,0,0,0.04);
+        margin: 0 auto;
+    }
+    .top-wrap{
+        display: flex;
+        align-items: center;
+        width: 1200px;
+        height: 100%;
+        margin: 0 auto;
+        position: relative;
+        top: 0;
+    }
+    .top-name {
+        padding: 0 15px;
+        position: relative;
+    }
+    .top-name :nth-child(1){
+        padding-left: 0;
+    }
+
+    .top-name a{
+        font-size: 16px;
+        font-weight: 400;
+        color: #8591A6;
+        line-height: 17px;
+        text-decoration: none;
+    }
+    .top-name .top-hover{
+        font-size: 16px;
+        font-weight: bolder;
+        color: #8591A6;
+    }
+    .top-name .top-hover:hover{
+        font-size: 16px;
+        font-weight: bolder;
+        col
